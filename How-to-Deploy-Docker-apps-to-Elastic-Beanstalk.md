@@ -308,6 +308,8 @@ _It only needs to be updated when low level application dependencies change._
 
 ## AWS Setup
 
+![Elastic Beanstalk + Docker](https://hopsoft.github.io/relay/images/eb-docker.png)
+
 This deployment configuration primarily uses the following AWS services:
 
 - [S3](https://aws.amazon.com/s3/)
@@ -342,4 +344,49 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 ### Setup the Elastic Beanstalk environment
 
+1. Create a [Dockerrun.aws.json](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html#create_deploy_docker_image_dockerrun) file
+
+    ```sh
+    mkdir config/aws
+    touch config/aws/Dockerrun.aws.json
+    ```
+
+    Here's an example.
+
+    ```json
+    {
+     "AWSEBDockerrunVersion": "1",
+     "Authentication": {
+       "Bucket": "COMPANY_NAME-docker",
+       "Key": ".dockercfg.json"
+     },
+     "Image": {
+        "Name": "COMPANY_NAME/APP_NAME",
+        "Update": "true"
+      },
+     "Ports": [
+       {
+         "ContainerPort": "80"
+       }
+     ],
+     "Logging": "/var/log"
+    }
+    ```
+
+    The `Authentication` section refers to the [Docker Hub credentials that were saved to S3](save-docker-hub-credentials-to-s3).
+
+    The `Image` section refers to the [Docker image that was pushed to Docker Hub](manage-the-docker-image).
+
+
+#### Web Server Environment
+
+1. Choose Docker & Load balancing, autoscaling
+
+    ![Create Environment](https://hopsoft.github.io/relay/images/eb-create-environment.png)
+
+1. Select your local [Dockerrun.aws.json](#setup-the-elastic-beanstalk-environment) file for the application version
+
+    ![Create Environment](https://hopsoft.github.io/relay/images/eb-create-application.png)
+
+#### Worker Environment
 ...
