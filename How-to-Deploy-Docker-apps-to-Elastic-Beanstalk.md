@@ -215,3 +215,23 @@ EOF
 
 chown -R app:app “$dir”
 ```
+
+#### logrotate
+
+This file is copied to `/etc/logrotate.d/APP_NAME`&mdash; & ensures your logs don't grow too large. 
+
+Here's an example.
+
+```logrotate
+/var/log/example.log {
+ missingok
+ rotate 30
+ compress
+ notifempty
+ copytruncate
+ su app app
+}
+```
+
+Configure the application to write logs to `/var/log/APP_NAME.log`&mdash;
+This preps us for easy setup of [publishing logs to S3](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html#using-features.loggingS3.env).
