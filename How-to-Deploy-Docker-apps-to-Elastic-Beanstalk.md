@@ -60,7 +60,7 @@ eval “$(docker-machine env default)”
 
 ## Docker Strategy
 
-This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; regardless of how many processes may be running under the hood. 
+This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; _regardless of how many processes may be running under the hood._
 
 ### Base Image
 
@@ -168,8 +168,9 @@ _This allows container instances to clone your app's git repository._
 
 #### boot.sh
 
-This script is copied to `/etc/my_init.d/boot.sh` & gets executed when the container starts.
-It is for application setup tasks like:
+This script is copied to `/etc/my_init.d/boot.sh`&mdash; _It gets executed whenever the container starts._
+
+It's reserved for application setup tasks like:
 
 - cloning the repo
 - creating log dirs
@@ -218,7 +219,7 @@ chown -R app:app “$dir”
 
 #### logrotate
 
-This file is copied to `/etc/logrotate.d/APP_NAME`&mdash; & ensures your logs don't grow too large. 
+This file is copied to `/etc/logrotate.d/APP_NAME`&mdash; _It ensures your logs don't grow too large._
 
 Here's an example.
 
@@ -234,4 +235,22 @@ Here's an example.
 ```
 
 Configure the application to write logs to `/var/log/APP_NAME.log`&mdash;
-This preps us for easy setup of [publishing logs to S3](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html#using-features.loggingS3.env).
+_This preps us for easy setup of [publishing logs to S3](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html#using-features.loggingS3.env)._
+
+#### nginx.conf
+
+This is file is copied to `/etc/nginx/sites-enabled/APP_NAME.conf`&mdash; _It serves as the main nginx configuration for the app._
+
+Here's an example for a Rails app.
+
+```nginx
+server {
+ listen 80 default_server;
+ server_name example.com;
+ root /home/app/example/public;
+ passenger_enabled on;
+ passenger_user app;
+ passenger_ruby /usr/bin/ruby2.2;
+ passenger_app_env production;
+}
+```
