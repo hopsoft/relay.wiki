@@ -266,3 +266,70 @@ env SECRET_KEY_BASE;
 env DB_USERNAME;
 env DB_PASSWORD;
 ```
+## Manage the Docker Image
+
+Remember that the image acts as a [role-based virtual machine](#docker-strategy).
+_It only needs to be updated when low level application dependencies change._
+
+1. Build the image
+
+    ```sh
+    docker build -t company_name/example config/docker/production
+    ```
+
+1. Test the image
+
+    > __NOTE__: _You may need to simulate "production" database, memcached, & redis instances that the container can use._
+
+    ```sh
+    docker run -i -t -p 3000:80 company_name/example bash
+    /etc/my_init.d/boot.sh
+    ```
+
+    Once inside a running container, Rails apps can be tested like so:
+
+    ```sh
+    su - app
+    cd /home/app/example
+    bundle exec rails c production
+    bundle exec passenger start -e production
+    ```
+
+1. Create a private repository on [Docker Hub](https://hub.docker.com/)
+
+1. Push the image to Docker Hub
+
+    > __NOTE__: _The image must be pushed to Docker Hub whenever it is updated._ 
+
+    ```sh
+    docker login
+    docker push company_name/example
+    ```
+
+## AWS Setup
+
+This deployment configuration primarily uses the following AWS services:
+
+- [S3](https://aws.amazon.com/s3/)
+- [RDS](https://aws.amazon.com/rds/)
+- [ElastiCache](https://aws.amazon.com/elasticache/)
+- [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/)
+
+### Save Docker Hub credentials to S3
+
+We need to make our Docker Hub credentials available to Elastic Beanstalk, so automated deployments can pull the image from the private repository. 
+
+1. Create an S3 bucket to hold Docker assets for your organization&mdash; _we use_ `COMPANY_NAME-docker`
+
+1. Login to Docker
+
+    ```sh
+    docker login
+    ```
+
+1. Upload the local credentials file `~/.docker/config.json` to the S3 bucket `COMPANY_NAME-docker/.docker/config.json`
+
+  Unfortunately, Elastic Beanstalk uses an older version of this file named `.dockercfg.json`
+  The formats are slightly different. You can [read about the differences here](https://stackoverflow.com/questions/31395904/deploy-image-to-aws-elastic-beanstalk-from-private-docker-repo#answer-31632254). For now, you’ll need to manually create `.dockercfg.json` & upload it to the S3 bucket `COMPANY_NAME-docker/.dockercfg.json` 
+
+[Read more about using private Docker repos with Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html#docker-singlecontainer-dockerrun-privaterepo).
