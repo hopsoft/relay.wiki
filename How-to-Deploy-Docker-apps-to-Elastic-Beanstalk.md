@@ -29,3 +29,23 @@ Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.
 I created this guide primarily as a reference for myself. My hope is that others might find it useful. __YMMV__
 
 _While this strategy may seem intimidating to some, it is very simple to manage after setup._
+
+## Dependencies 
+ 
+> __Note__: _VirtualBox & Docker Toolbox are only required for OSX & Windows._
+
+Install these tools before getting started.
+
+- [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+- [Docker Toolbox](https://www.docker.com/toolbox)
+- [EB Command Line Interface](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+
+## Docker Setup
+
+> __Note__: _Only required for OSX & Windows._
+
+Run [Docker Quickstart Terminal](https://docs.docker.com/mac/step_one/#step-3-verify-your-installation) & then configure other shells to work with Docker.
+
+```sh
+eval “$(docker-machine env default)”
+```
