@@ -26,7 +26,7 @@ Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.
 
 ## Disclaimer
 
-I created this guide primarily as a reference for myself. My hope is that others might find it useful. __YMMV__
+This guide serves as a reference for our organization. We hope others might find it useful. __YMMV__
 
 _While this strategy may seem intimidating to some, it is very simple to manage after setup._
 
@@ -49,3 +49,11 @@ Run [Docker Quickstart Terminal](https://docs.docker.com/mac/step_one/#step-3-ve
 ```sh
 eval “$(docker-machine env default)”
 ```
+
+## Docker Configuration
+
+This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; regardless of how many processes may be running under the hood. 
+
+### Base Image
+
+Use Phusion's [Passenger base image](https://github.com/phusion/passenger-docker) for Ruby, Python, & Node apps. For all other stacks, use Phusion's [general base image](https://github.com/phusion/baseimage-docker).
