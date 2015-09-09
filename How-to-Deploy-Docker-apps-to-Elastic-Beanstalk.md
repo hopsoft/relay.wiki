@@ -317,6 +317,8 @@ This deployment configuration primarily uses the following AWS services:
 
 ### Save Docker Hub credentials to S3
 
+> __INFO__: _[Read about using private Docker repos with Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html#docker-singlecontainer-dockerrun-privaterepo)._
+
 We need to make our Docker Hub credentials available to Elastic Beanstalk, so automated deployments can pull the image from the private repository. 
 
 1. Create an S3 bucket to hold Docker assets for your organization&mdash; _we use_ `COMPANY_NAME-docker`
@@ -332,4 +334,12 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
   Unfortunately, Elastic Beanstalk uses an older version of this file named `.dockercfg.json`
   The formats are slightly different. You can [read about the differences here](https://stackoverflow.com/questions/31395904/deploy-image-to-aws-elastic-beanstalk-from-private-docker-repo#answer-31632254). For now, you’ll need to manually create `.dockercfg.json` & upload it to the S3 bucket `COMPANY_NAME-docker/.dockercfg.json` 
 
-[Read more about using private Docker repos with Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html#docker-singlecontainer-dockerrun-privaterepo).
+### Setup supporting AWS services
+
+1. Create an [RDS instance](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_Ruby.rds.html) for your database&mdash; _take note of connectivity info e.g. uri, credentials, etc..._
+
+1. Create [ElastiCache instances](https://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/SelectEngine.html) for Memcached & Redis&mdash; _take note of connectivity info e.g. uri, etc..._
+
+### Setup the Elastic Beanstalk environment
+
+...
