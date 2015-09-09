@@ -388,5 +388,31 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     ![Create Environment](https://hopsoft.github.io/relay/images/eb-create-application.png)
 
+1. Set the appropriate environment name
+
+    ![Create Environment](https://hopsoft.github.io/relay/images/eb-environment-info.png)
+
+1. Complete the configuration details.
+
+    > __NOTE__: _There are several options beyond the scope of this article._
+
+    We typically configure the following:
+
+    - EC2 keypair to allow SSH
+    - Rolling updates
+    - Health check
+    - Cross zone load balancing
+    - Enhanced health reporting
+    - 16 GB root volume   
+
+1. Setup environment variables
+
+    We typically configure the following:
+
+    - `DB_HOST`
+    - `DB_USERNAME`
+    - `DB_PASSWORD`
+    - etc...
+
 #### Worker Environment
 ...
