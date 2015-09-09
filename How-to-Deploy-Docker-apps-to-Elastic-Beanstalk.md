@@ -340,6 +340,8 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Create an [RDS instance](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_Ruby.rds.html) for your database&mdash; _take note of connectivity info e.g. uri, credentials, etc..._
 
+  > __NOTE__: _You can optionally create an RDS instance when creating the [Elastic Beanstalk web server environment](#web-server-environment)&mdash; this removes the headache of managing security groups etc..._
+
 1. Create [ElastiCache instances](https://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/SelectEngine.html) for Memcached & Redis&mdash; _take note of connectivity info e.g. uri, etc..._
 
 ### Setup the Elastic Beanstalk environment
@@ -392,7 +394,7 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     ![Create Environment](https://hopsoft.github.io/relay/images/eb-environment-info.png)
 
-1. Complete the configuration details.
+1. Complete the configuration details
 
     > __NOTE__: _There are several options beyond the scope of this article._
 
@@ -413,6 +415,11 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
     - `DB_USERNAME`
     - `DB_PASSWORD`
     - etc...
+
+1. Complete the AWS wizard & launch
+
+    > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
+
 
 #### Worker Environment
 ...
