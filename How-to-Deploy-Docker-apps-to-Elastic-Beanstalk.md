@@ -1,8 +1,8 @@
-Deploying complex applications can be daunting. This article describes how to setup a robust autoscaling environment on [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) with [Docker](https://www.docker.com/) for your sophisticated apps. 
+Deploying complex applications can be daunting. This article describes how to setup a robust autoscaling environment on [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) with [Docker](https://www.docker.com/). 
 
 This combination is helpful for organizations that want to offload some of their ops work to managed services.
 
-Some of the benefits include:
+The benefits include:
 
 - [Load balancing](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.elb.html)
 - [Auto scaling](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.as.html)
@@ -11,7 +11,15 @@ Some of the benefits include:
 - [Health monitoring](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.healthstatus.html)
 - [et al.](https://aws.amazon.com/elasticbeanstalk/)
 
-Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.platforms.html), and supports complex apps built with any technology. Ruby on Rails, Node, Python, Elixir, Go, etc...
+Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.platforms.html) & supports complex apps built with any technology. 
+
+- Ruby
+- Node
+- Python
+- Elixir
+- Go
+- PHP
+- etc...
 
 ## Goals
 
@@ -101,3 +109,46 @@ This is what a typical setup looks like.
   * [Bitbucket](https://confluence.atlassian.com/bitbucket/use-deployment-keys-294486051.html)
   * [Gitlab](http://doc.gitlab.com/ce/ssh/README.html)
 
+### Dockerfile
+
+A [Dockerfile](https://docs.docker.com/reference/builder/) describes the image definition.
+It includes all system level dependencies your application requires. 
+
+Here's an example Dockerfile for a Rails application.
+
+```dockerfile
+FROM phusion/passenger-ruby22:0.9.17
+MAINTAINER Nathan Hopkins <nhopkins@example.com>
+
+# set environment variables
+ENV HOME /root\
+    app_name=example
+
+# use baseimage-docker’s init process
+CMD [“/sbin/my_init”]
+
+# add boot script
+ADD boot.sh /etc/my_init.d/boot.sh
+
+# setup logrotate
+ADD logrotate /etc/logrotate.d/${app_name}
+
+# add deploy keys
+ADD .ssh/${app_name} /home/app/.ssh/id_rsa
+ADD .ssh/${app_name}.pub /home/app/.ssh/id_rsa.pub
+RUN chmod 600 /home/app/.ssh/id_rsa &&\
+ chmod 644 /home/app/.ssh/id_rsa.pub &&\
+ chown -R app:app /home/app/.ssh
+RUN echo $(ssh-keyscan -H github.com) >> /home/app/.ssh/known_hosts &&\
+  echo $(ssh-keyscan -H bitbucket.org) >> /home/app/.ssh/known_hosts &&\
+  echo $(ssh-keyscan -H gitlab.com) >> /home/app/.ssh/known_hosts
+
+# setup nginx
+RUN rm -f /etc/service/nginx/down &&\
+  rm /etc/nginx/sites-enabled/default
+ADD nginx.conf /etc/nginx/sites-enabled/${app_name}.conf
+ADD nginx_env.conf /etc/nginx/main.d/env.conf
+
+# clean up when done
+RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+``` 
