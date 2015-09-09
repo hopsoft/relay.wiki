@@ -15,10 +15,17 @@ Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.
 
 ## Goals
 
+- Produce a world class ecosystem for your app
 - Establish immutable infrastructure
 - Reduce configuration management complexity
-- Empower engineers to manage app dependencies
+- Empower engineers to easily control app dependencies
 - Simplify deployment
 - Enable continuous delivery
 - Lower operational overhead 
 - Define a single canonical source for app & deployment configs&mdash; _i.e. the project's git repo_
+
+## Disclaimer
+
+I created this guide primarily as a reference for myself. My hope is that others might find it useful. __YMMV__
+
+_While this strategy may seem intimidating to some, it is very simple to manage after setup._
