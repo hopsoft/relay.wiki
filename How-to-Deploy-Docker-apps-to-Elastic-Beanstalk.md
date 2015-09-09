@@ -1,4 +1,4 @@
-Deploying complex applications can be daunting. This article describes how to setup a robust autoscaling environment on [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) with [Docker](https://www.docker.com/) for your complex apps. 
+Deploying complex applications can be daunting. This article describes how to setup a robust autoscaling environment on [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) with [Docker](https://www.docker.com/) for your sophisticated apps. 
 
 This combination is helpful for organizations that want to offload some of their ops work to managed services.
 
@@ -12,3 +12,13 @@ Some of the benefits include:
 - [et al.](https://aws.amazon.com/elasticbeanstalk/)
 
 Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.platforms.html), and supports complex apps built with any technology. Ruby on Rails, Node, Python, Elixir, Go, etc...
+
+## Goals
+
+- Establish immutable infrastructure
+- Reduce configuration management complexity
+- Empower engineers to manage app dependencies
+- Simplify deployment
+- Enable continuous delivery
+- Lower operational overhead 
+- Define a single canonical source for app & deployment configs&mdash; _i.e. the project's git repo_
