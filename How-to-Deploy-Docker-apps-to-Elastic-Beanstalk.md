@@ -57,3 +57,22 @@ This setup adheres to the philosophy that containers are small role-based virtua
 ### Base Image
 
 Use Phusion's [Passenger base image](https://github.com/phusion/passenger-docker) for Ruby, Python, & Node apps. For all other stacks, use Phusion's [general base image](https://github.com/phusion/baseimage-docker).
+
+### Project Structure
+
+The project should store the Docker configuration under `config/docker/ENVIRONMENT`. _We segment by environment because our development environment is also built with containers._
+
+This is what a typical setup looks like.
+
+```sh
+|- config
+   |- docker
+     |- development        # dir to hold the dev config (topic for another day)
+     |- production         # dir to hold the prod config (dockerfile & assets)
+        |- .ssh            # dir to hold the deploy ssh keypair (not committed to git)
+        |- boot.sh         # startup script run when the container starts
+        |- Dockerfile      # main docker config
+        |- logrotate       # config to ensure the apps logs are rotated
+        |- nginx.conf      # nginx config for your app
+        |- nginx_env.conf  # nginx config to preserve environment vars
+```
