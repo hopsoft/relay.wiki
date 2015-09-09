@@ -40,7 +40,7 @@ Install these tools before getting started.
 - [Docker Toolbox](https://www.docker.com/toolbox)
 - [EB Command Line Interface](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 
-## Docker Setup
+## Docker Initialization
 
 > __Note__: _Only required for OSX & Windows._
 
@@ -50,7 +50,7 @@ Run [Docker Quickstart Terminal](https://docs.docker.com/mac/step_one/#step-3-ve
 eval “$(docker-machine env default)”
 ```
 
-## Docker Configuration
+## Docker Strategy
 
 This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; regardless of how many processes may be running under the hood. 
 
@@ -60,7 +60,7 @@ Use Phusion's [Passenger base image](https://github.com/phusion/passenger-docker
 
 ### Project Structure
 
-The project should store the Docker configuration under `config/docker/ENVIRONMENT`. _We segment by environment because our development environment is also built with containers._
+The project should store the Docker configuration under: `config/docker/ENVIRONMENT` _We segment by environment because our development environment is also built with containers._
 
 This is what a typical setup looks like.
 
@@ -76,3 +76,28 @@ This is what a typical setup looks like.
         |- nginx.conf      # nginx config for your app
         |- nginx_env.conf  # nginx config to preserve environment vars
 ```
+
+## Docker Setup
+
+### Deploy Keys
+
+1. Create the directory to hold the keypair.
+
+    ```sh
+    mkdir -p config/docker/production/.ssh
+    ```
+
+1. Add `.ssh` to `.gitignore`. __Do not commit the deploy keypair!__
+
+1. Create an SSH keypair for deploying the app.
+
+    ```sh
+    ssh-keygen -t rsa -b 4096 -C "deploy@example.com"
+    ```
+
+1. Add the public key to your git service provider.
+
+  * [Github](https://developer.github.com/guides/managing-deploy-keys/)
+  * [Bitbucket](https://confluence.atlassian.com/bitbucket/use-deployment-keys-294486051.html)
+  * [Gitlab](http://doc.gitlab.com/ce/ssh/README.html)
+
