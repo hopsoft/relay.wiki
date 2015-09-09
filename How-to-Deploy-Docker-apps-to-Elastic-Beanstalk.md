@@ -26,7 +26,7 @@ Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.
 - Produce a world class ecosystem for your app
 - Establish immutable infrastructure
 - Reduce configuration management complexity
-- Empower engineers to easily control app dependencies
+- Empower engineers to control & manage app dependencies
 - Simplify deployment
 - Enable continuous delivery
 - Lower operational overhead 
@@ -253,4 +253,16 @@ server {
  passenger_ruby /usr/bin/ruby2.2;
  passenger_app_env production;
 }
+```
+
+#### nginx_env.conf
+
+This file is copied to `/etc/nginx/main.d/env.conf`&mdash; _It [sets/preserves environment variables](http://nginx.org/en/docs/ngx_core_module.html#env) for the app proxied behind nginx._
+
+Here's an example.
+
+```nginx
+env SECRET_KEY_BASE;
+env DB_USERNAME;
+env DB_PASSWORD;
 ```
