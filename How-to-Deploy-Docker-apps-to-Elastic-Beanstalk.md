@@ -40,7 +40,7 @@ _While this strategy may seem intimidating to some, it is very simple to manage 
 
 ## Dependencies 
  
-> __Note__: _VirtualBox & Docker Toolbox are only required for OSX & Windows._
+> __NOTE__: _VirtualBox & Docker Toolbox are only required for OSX & Windows._
 
 Install these tools before getting started.
 
@@ -50,7 +50,7 @@ Install these tools before getting started.
 
 ## Docker Initialization
 
-> __Note__: _Only required for OSX & Windows._
+> __NOTE__: _Only required for OSX & Windows._
 
 Run [Docker Quickstart Terminal](https://docs.docker.com/mac/step_one/#step-3-verify-your-installation) & then configure other shells to work with Docker.
 
@@ -68,7 +68,7 @@ Use Phusion's [Passenger base image](https://github.com/phusion/passenger-docker
 
 ### Project Structure
 
-The project should store the Docker configuration under: `config/docker/ENVIRONMENT` _We segment by environment because our development environment is also built with containers._
+The project should store the Docker configuration under `config/docker/ENVIRONMENT`&mdash; _We segment by environment because our development environment is also built with containers._
 
 This is what a typical setup looks like.
 
@@ -112,9 +112,9 @@ This is what a typical setup looks like.
 ### Dockerfile
 
 A [Dockerfile](https://docs.docker.com/reference/builder/) describes the image definition.
-It includes all system level dependencies your application requires. 
+It includes all system level dependencies that your application requires. 
 
-Here's an example Dockerfile for a Rails application.
+Here's an example for a Rails app.
 
 ```dockerfile
 FROM phusion/passenger-ruby22:0.9.17
@@ -152,3 +152,66 @@ ADD nginx_env.conf /etc/nginx/main.d/env.conf
 # clean up when done
 RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 ``` 
+
+### Assets
+
+Assets are files that get copied into the image. 
+
+#### Deploy Keys
+
+> __NOTE__: _Deploy keys are bundled with the image. This poses a small security risk._
+
+> __TODO__: _Look into injecting deploy keys at container startup._
+
+The deploy keys we created earlier are copied into `/home/app/.ssh`&mdash;
+_This allows container instances to clone your app's git repository._
+
+#### boot.sh
+
+This script is copied to `/etc/my_init.d/boot.sh` & gets executed when the container starts.
+It is for application setup tasks like:
+
+- cloning the repo
+- creating log dirs
+- running bundler _(for rails apps)_
+- etc...
+
+Here's an example for a Rails app.
+
+```sh
+#!/bin/sh
+
+repo=”git@github.com:hopsoft/example.git”
+dir=”/home/app/example”
+logfile=”/var/log/example.log”
+
+touch “$logfile”
+chown -R app:app “$logfile”
+
+mkdir -p /var/log/nginx/
+chown -R www-data:adm /var/log/nginx/
+
+su - app <<EOF
+if [ -d “$dir” ]; then
+ cd “$dir”
+ git reset — hard
+ git clean -fd .
+ su app git checkout master
+ git pull
+ git checkout master
+ git pull
+ git reset — hard “origin/master”
+else
+ git clone “$repo” “$dir”
+ cd “$dir”
+ git checkout master
+fi
+
+bundle — path vendor/bundle — without=development test
+bundle clean — force
+RAILS_ENV=production rake assets:clobber
+RAILS_ENV=production rake assets:precompile
+EOF
+
+chown -R app:app “$dir”
+```
