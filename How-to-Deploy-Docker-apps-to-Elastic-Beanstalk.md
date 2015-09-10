@@ -420,6 +420,10 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
 
+    The container will probably not start properly the first time. __Don't panic.__
+    It may take a few tweaks & deploys as you bootstrap the initial deployment.
+    e.g. Setting environment variables, updating configs, fixing security groups etc...
+
 
 #### Worker Environment
 ...
