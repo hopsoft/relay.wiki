@@ -151,6 +151,8 @@ RUN rm -f /etc/service/nginx/down &&\
 ADD nginx.conf /etc/nginx/sites-enabled/${app_name}.conf
 ADD nginx_env.conf /etc/nginx/main.d/env.conf
 
+RUN /etc/my_init.d/boot.sh
+
 # clean up when done
 RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 ``` 
