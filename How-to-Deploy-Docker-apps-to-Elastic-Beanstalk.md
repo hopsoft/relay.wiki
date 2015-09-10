@@ -417,7 +417,7 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     > __NOTE__: _Elastic Beanstalk provides RDS credentials `RDS_USERNAME` & `RDS_PASSWORD` if you setup the database as through the EB wizard. _
 
-1. Complete the AWS wizard & launch
+1. Complete the Elastic Beanstalk wizard & launch
 
     > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
 
