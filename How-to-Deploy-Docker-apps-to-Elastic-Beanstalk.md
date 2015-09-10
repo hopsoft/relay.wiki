@@ -411,7 +411,7 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Complete the Elastic Beanstalk wizard & launch
 
-    > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
+    > __NOTE__: _You will encounter additional AWS features like security groups etc... These topics are beyond the scope of this article._
 
     The container will not start properly the first time. __Don't panic.__
 
