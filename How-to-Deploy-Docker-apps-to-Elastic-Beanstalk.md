@@ -392,11 +392,11 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Select your local [Dockerrun.aws.json](#setup-the-elastic-beanstalk-environment) file for the application version
 
-    ![Create Environment](https://hopsoft.github.io/relay/images/eb-create-application.png)
+    ![Create Application](https://hopsoft.github.io/relay/images/eb-create-application.png)
 
 1. Set the appropriate environment name
 
-    ![Create Environment](https://hopsoft.github.io/relay/images/eb-environment-info.png)
+    ![Environment Info](https://hopsoft.github.io/relay/images/eb-environment-info.png)
 
 1. Complete the configuration details
 
@@ -419,9 +419,9 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Setup environment variables
 
-    _SCREENSHOT_
-
     > __NOTE__: _Elastic Beanstalk provides RDS credentials `RDS_USERNAME` & `RDS_PASSWORD` if you setup the database as through the EB wizard. _
+
+    ![Configuration](https://hopsoft.github.io/relay/images/eb-configuration.png)
 
     We typically configure the following:
 
