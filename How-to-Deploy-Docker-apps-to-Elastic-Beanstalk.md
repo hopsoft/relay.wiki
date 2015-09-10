@@ -123,8 +123,7 @@ FROM phusion/passenger-ruby22:0.9.17
 MAINTAINER Nathan Hopkins <nhopkins@example.com>
 
 # set environment variables
-ENV HOME /root\
-    app_name=example
+ENV app_name=example
 
 # use baseimage-docker’s init process
 CMD [“/sbin/my_init”]
@@ -212,10 +211,10 @@ else
  git checkout master
 fi
 
-bundle — path vendor/bundle — without=development test
-bundle clean — force
-RAILS_ENV=production rake assets:clobber
-RAILS_ENV=production rake assets:precompile
+/usr/local/bin/bundle — path vendor/bundle — without=development test
+/usr/local/bin/bundle clean — force
+RAILS_ENV=production /usr/local/bin/bundle exec rake assets:clobber
+RAILS_ENV=production /usr/local/bin/bundle exec rake assets:precompile
 EOF
 
 chown -R app:app “$dir”
