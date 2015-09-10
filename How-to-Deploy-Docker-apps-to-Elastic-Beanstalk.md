@@ -419,7 +419,7 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Setup environment variables
 
-    > __NOTE__: _Elastic Beanstalk provides RDS credentials `RDS_USERNAME` & `RDS_PASSWORD` if you setup the database as through the EB wizard. _
+    > __NOTE__: _Elastic Beanstalk provides RDS credentials_ `RDS_USERNAME` _&_ `RDS_PASSWORD` _if you setup the database through the EB wizard._
 
     ![Configuration](https://hopsoft.github.io/relay/images/eb-configuration.png)
 
