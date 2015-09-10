@@ -411,10 +411,11 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     We typically configure the following:
 
-    - `DB_HOST`
     - `DB_USERNAME`
     - `DB_PASSWORD`
     - etc...
+
+    > __NOTE__: _Elastic Beanstalk provides RDS credentials `RDS_USERNAME` & `RDS_PASSWORD` if you setup the database as through the EB wizard. _
 
 1. Complete the AWS wizard & launch
 
@@ -433,4 +434,5 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
     ```
 
 #### Worker Environment
-...
+
+The worker environment is optional because Docker provides the flexibility to configure background workers in the container. This strategy reduces complexity & saves money.
