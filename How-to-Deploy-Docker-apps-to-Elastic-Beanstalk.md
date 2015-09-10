@@ -435,4 +435,4 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 #### Worker Environment
 
-The worker environment is optional because Docker provides the flexibility to configure background workers in the container. This strategy reduces complexity & saves money.
+Setting up a typical Elastic Beanstalk worker environment is optional because Docker provides the flexibility to configure background workers in the container. This strategy reduces complexity & saves money.
