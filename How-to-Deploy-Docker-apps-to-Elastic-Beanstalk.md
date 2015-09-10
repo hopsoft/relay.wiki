@@ -417,7 +417,9 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
     It may take several iterations as you bootstrap the environment & deployment process.
     e.g. Setting environment variables, updating configs, fixing security groups etc...
 
-1. Setup environment variables via the Elastic Beanstalk UI `Configuration > Software Configuration`
+1. Setup environment variables
+
+    _SCREENSHOT_
 
     We typically configure the following:
 
