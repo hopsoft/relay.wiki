@@ -1,6 +1,6 @@
 Deploying complex applications can be daunting. This article describes how to setup a robust autoscaling environment on [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) with [Docker](https://www.docker.com/). 
 
-This combination is helpful for organizations that want to offload some of their ops work to managed services.
+This combination is helpful for organizations looking to offload some of their ops work to managed services.
 
 The benefits include:
 
