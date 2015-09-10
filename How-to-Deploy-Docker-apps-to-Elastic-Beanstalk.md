@@ -431,14 +431,14 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
 1. Deploy with the Elastic Beanstalk CLI
 
-    It may take several iterations as you bootstrap the environment & deployment process.
-    e.g. Setting environment variables, updating configs, fixing security groups etc...
-
     > __NOTE__: _Environment variables are only passed to the Docker container when deploying via the CLI._
     
     ```sh
     eb deploy
     ```
+
+    It may take several iterations as you bootstrap the environment & deployment process.
+    e.g. Setting environment variables, updating configs, fixing security groups etc...
 
 #### Worker Environment
 
