@@ -409,7 +409,15 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
     - Enhanced health reporting
     - 16 GB root volume   
 
-1. Setup environment variables
+1. Complete the Elastic Beanstalk wizard & launch
+
+    > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
+
+    The container will not start properly the first time. __Don't panic.__
+    It may take several iterations as you bootstrap the environment & deployment process.
+    e.g. Setting environment variables, updating configs, fixing security groups etc...
+
+1. Setup environment variables via the Elastic Beanstalk UI `Configuration > Software Configuration`
 
     We typically configure the following:
 
@@ -418,14 +426,6 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
     - etc...
 
     > __NOTE__: _Elastic Beanstalk provides RDS credentials `RDS_USERNAME` & `RDS_PASSWORD` if you setup the database as through the EB wizard. _
-
-1. Complete the Elastic Beanstalk wizard & launch
-
-    > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
-
-    The container will not start properly the first time. __Don't panic.__
-    It may take several iterations as you bootstrap the environment & deployment process.
-    e.g. Setting environment variables, updating configs, fixing security groups etc...
 
 1. Deploy with the Elastic Beanstalk CLI
 
