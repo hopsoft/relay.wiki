@@ -349,8 +349,8 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 1. Create a [Dockerrun.aws.json](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_image.html#create_deploy_docker_image_dockerrun) file
 
     ```sh
-    mkdir config/aws
-    touch config/aws/Dockerrun.aws.json
+    eb init
+    vim Dockerrun.aws.json
     ```
 
     Here's an example.
