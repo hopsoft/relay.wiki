@@ -21,6 +21,8 @@ Docker allows us to diverge from Elastic Beanstalk's [golden path](https://docs.
 - PHP
 - etc...
 
+All you need to do is ensure that a service is available at a given port inside the container&mdash; _typically port_ `80`
+
 ## Goals
 
 - Produce a world class ecosystem for your app
