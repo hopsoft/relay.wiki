@@ -420,10 +420,17 @@ We need to make our Docker Hub credentials available to Elastic Beanstalk, so au
 
     > __NOTE__: _You will encounter additional AWS features like IAM users/groups etc... that are beyond the scope of this article._
 
-    The container will probably not start properly the first time. __Don't panic.__
-    It may take a few tweaks & deploys as you bootstrap the initial deployment.
+    The container will not start properly the first time. __Don't panic.__
+    It may take several iterations as you bootstrap the environment & deployment process.
     e.g. Setting environment variables, updating configs, fixing security groups etc...
 
+1. Deploy with the Elastic Beanstalk CLI
+
+    > __NOTE__: _Environment variables are only passed to the Docker container when deploying via the CLI._
+
+    ```sh
+    eb deploy
+    ```
 
 #### Worker Environment
 ...
