@@ -211,8 +211,8 @@ else
  git checkout master
 fi
 
-/usr/local/bin/bundle — path vendor/bundle — without=development test
-/usr/local/bin/bundle clean — force
+/usr/local/bin/bundle --deployment
+/usr/local/bin/bundle clean --force
 RAILS_ENV=production /usr/local/bin/bundle exec rake assets:clobber
 RAILS_ENV=production /usr/local/bin/bundle exec rake assets:precompile
 EOF
