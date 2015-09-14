@@ -62,7 +62,7 @@ eval “$(docker-machine env default)”
 
 ## Docker Strategy
 
-This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; _regardless of how many processes may be running under the hood._
+This setup adheres to the philosophy that containers are small role-based virtual machines rather than single process micro-services. With this approach, your containers promise to expose a service on a given port&mdash; _regardless of how many processes may be running under the hood._ This allows engineers to hide application complexity inside the container while exposing a simple interface to the outside. 
 
 ### Base Image
 
