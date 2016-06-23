@@ -82,7 +82,6 @@ This is what a typical setup looks like.
         |- .ssh            # dir to hold the deploy ssh keypair (not committed to git)
         |- boot.sh         # startup script run when the container starts
         |- Dockerfile      # main docker config
-        |- logrotate       # config to ensure the apps logs are rotated
         |- nginx.conf      # nginx config for your app
         |- nginx_env.conf  # nginx config to preserve environment vars
 ```
@@ -130,9 +129,6 @@ CMD [“/sbin/my_init”]
 
 # add boot script
 ADD boot.sh /etc/my_init.d/boot.sh
-
-# setup logrotate
-ADD logrotate /etc/logrotate.d/${app_name}
 
 # add deploy keys
 ADD .ssh/${app_name} /home/app/.ssh/id_rsa
@@ -222,23 +218,8 @@ chown -R app:app “$dir”
 
 #### logrotate
 
-This file is copied to `/etc/logrotate.d/APP_NAME`&mdash; _It ensures your logs don't grow too large._
-
-Here's an example.
-
-```logrotate
-/var/log/example.log {
- missingok
- rotate 30
- compress
- notifempty
- copytruncate
- su app app
-}
-```
-
 Configure the application to write logs to `/var/log/APP_NAME.log`&mdash;
-_This preps us for easy setup of [publishing logs to S3](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html#using-features.loggingS3.env)._
+_This aligns with the [Beanstalk environment config](#setup-the-elastic-beanstalk-environment) and will ensure your application logs get rotated.It also preps us for easy setup of [publishing logs to S3](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html#using-features.loggingS3.env)._
 
 #### nginx.conf
 
