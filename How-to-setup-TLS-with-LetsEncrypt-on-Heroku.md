@@ -103,3 +103,12 @@
   curl -vI https://yourdomain.com
   ```
 
+### Renewal
+
+1. Start the process of renewing the cert...
+
+  ```sh
+  sudo certbot certonly --manual -d yourdomain.com
+  ```
+
+1. Follow steps 2-5 outlined under [First Time Setup](#first-time-setup)
