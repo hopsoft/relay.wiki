@@ -19,7 +19,7 @@
   sudo certbot certonly --manual
   ```
 
-  Follow the wizard slowly & pause when you see a message similar to the following
+  Follow along slowly & pause when you see a message similar to the following
 
   ```
   Make sure your web server displays the following content at
@@ -111,4 +111,29 @@
   sudo certbot certonly --manual -d yourdomain.com
   ```
 
-1. Follow steps 2-5 outlined under [First Time Setup](#first-time-setup)
+  Follow along slowly & pause when you see a message similar to the following
+
+  ```
+  Make sure your web server displays the following content at
+  http://yourdomain.com/.well-known/acme-challenge/LONG_IDENTIFIER before continuing:
+
+  ANOTHER_LONG_IDENTIFIER
+  ```
+
+1. Configure your site to serve the text `ANOTHER_LONG_IDENTIFIER` at http://yourdomain.com/.well-known/acme-challenge/LONG_IDENTIFIER
+
+1. Continue with the certbot wizard... you should see a message similar to
+
+  ```
+  IMPORTANT NOTES:
+   - Congratulations! Your certificate and chain have been saved at
+     /etc/letsencrypt/live/yourdomain.com/fullchain.pem. Your cert will
+     expire on ...
+  ```
+
+1. Update your cert on Heroku
+
+  ```sh
+  sudo heroku certs:update /etc/letsencrypt/live/yourdomain.com/fullchain.pem /etc/letsencrypt/live/yourdomain.com/privkey.pem
+  ```
+
