@@ -1,3 +1,7 @@
+## NOTE: This feature is now offered on Heroku 
+
+https://blog.heroku.com/announcing-automated-certificate-management
+
 ### Reference docs
 
 * http://collectiveidea.com/blog/archives/2016/01/12/lets-encrypt-with-a-rails-app-on-heroku
