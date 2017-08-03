@@ -1,3 +1,5 @@
+<a href="https://app.codesponsor.io/link/QMSjMHrtPhvfmCnk5Hbikhhr/hopsoft/relay"><img src="https://app.codesponsor.io/embed/QMSjMHrtPhvfmCnk5Hbikhhr/hopsoft/relay.svg" style="width: 888px; height: 68px;" alt="Sponsor" /></a>
+
 ## NOTE: This feature is now offered on Heroku 
 
 https://blog.heroku.com/announcing-automated-certificate-management
@@ -140,4 +142,3 @@ https://blog.heroku.com/announcing-automated-certificate-management
   ```sh
   sudo heroku certs:update /etc/letsencrypt/live/yourdomain.com/fullchain.pem /etc/letsencrypt/live/yourdomain.com/privkey.pem
   ```
-
